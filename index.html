@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InternBridge — Launch Your Career</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0B0F1A;
+      --slate:  #1E2535;
+      --mid:    #4A5568;
+      --soft:   #8B97B0;
+      --line:   #E2E8F0;
+      --bg:     #F7F9FC;
+      --white:  #FFFFFF;
+      --brand:  #2563EB;
+      --brand2: #7C3AED;
+      --gold:   #F59E0B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem; font-weight: 800;
+      color: var(--ink); text-decoration: none; letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--brand); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--mid);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--brand); color: #fff;
+      border: none; padding: 0.55rem 1.4rem;
+      border-radius: 8px; font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(37,99,235,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(124,58,237,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+      background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-badge {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #EFF6FF; border: 1px solid #BFDBFE;
+      padding: 0.35rem 1rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600; color: var(--brand);
+      margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: var(--brand); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    .hero h1 {
+      position: relative; z-index: 1;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -1.5px; color: var(--ink);
+      max-width: 820px; margin-bottom: 1.5rem;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      position: relative; z-index: 1;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--mid); max-width: 560px;
+      line-height: 1.7; margin-bottom: 2.5rem; font-weight: 400;
+    }
+    .hero-actions { position: relative; z-index: 1; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #fff; border: none;
+      padding: 0.9rem 2.2rem; border-radius: 12px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.4); }
+
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.9rem 2.2rem; border-radius: 12px;
+      font-size: 1rem; font-weight: 500; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--brand); background: #EFF6FF; }
+
+    .hero-stats {
+      position: relative; z-index: 1;
+      display: flex; gap: 3rem; justify-content: center;
+      margin-top: 4rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800; color: var(--ink);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--soft); font-weight: 500; margin-top: 2px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--brand); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; letter-spacing: -0.5px; color: var(--ink);
+      max-width: 620px; line-height: 1.2;
+    }
+    .section-sub {
+      color: var(--mid); font-size: 1rem; line-height: 1.7;
+      max-width: 580px; margin-top: 0.75rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-visual {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, #1E3A8A 0%, #4C1D95 100%);
+      min-height: 400px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 3rem;
+    }
+    .about-visual-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .about-visual-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800; color: #fff; text-align: center;
+      line-height: 1.15; letter-spacing: -1px;
+    }
+    .about-visual-sub { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-top: 0.5rem; text-align: center; }
+    .floating-pill {
+      position: absolute; background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px; padding: 0.5rem 1rem;
+      font-size: 0.78rem; font-weight: 600; color: #fff;
+    }
+    .fp-tl { top: 20px; left: 20px; }
+    .fp-br { bottom: 20px; right: 20px; }
+    .about-features { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .about-features li {
+      display: flex; gap: 0.9rem; align-items: flex-start;
+    }
+    .feat-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: #EFF6FF; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .feat-text strong { display: block; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+    .feat-text span { font-size: 0.83rem; color: var(--mid); }
+
+    /* ── COMPANIES ── */
+    #companies { background: var(--white); }
+    .companies-header { text-align: center; margin-bottom: 3.5rem; }
+    .companies-header .section-title { margin: 0 auto; }
+    .companies-header .section-sub { margin: 0.75rem auto 0; }
+
+    .companies-ticker-wrap { overflow: hidden; position: relative; }
+    .companies-ticker-wrap::before,
+    .companies-ticker-wrap::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2;
+    }
+    .companies-ticker-wrap::before { left: 0; background: linear-gradient(90deg, #fff, transparent); }
+    .companies-ticker-wrap::after { right: 0; background: linear-gradient(-90deg, #fff, transparent); }
+
+    .ticker-row { display: flex; gap: 1.2rem; width: max-content; animation: ticker 30s linear infinite; }
+    .ticker-row:last-child { animation-direction: reverse; margin-top: 1.2rem; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .company-chip {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: 100px; padding: 0.6rem 1.4rem;
+      font-size: 0.85rem; font-weight: 600; color: var(--slate);
+      white-space: nowrap; transition: border-color .2s;
+    }
+    .company-chip:hover { border-color: var(--brand); }
+
+    .companies-cta { text-align: center; margin-top: 3rem; }
+    .companies-cta p { color: var(--mid); font-size: 0.95rem; margin-bottom: 1.2rem; }
+
+    /* ── HOW IT WORKS ── */
+    #how { background: var(--bg); }
+    .how-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3.5rem; max-width: 1100px;
+    }
+    .how-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 20px; padding: 2rem 1.8rem;
+      position: relative; transition: box-shadow .2s, transform .2s;
+    }
+    .how-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .how-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem; font-weight: 800;
+      color: var(--line); line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .how-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .how-card h3 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+    .how-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.6; }
+
+    /* ── BENEFITS ── */
+    #benefits { background: var(--white); }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem; max-width: 1100px;
+    }
+    .benefit-card {
+      border-radius: 20px; padding: 2rem;
+      border: 1px solid var(--line); transition: .2s;
+    }
+    .benefit-card:hover { border-color: var(--brand); box-shadow: 0 4px 20px rgba(37,99,235,0.08); }
+    .benefit-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .bg-blue { background: #EFF6FF; }
+    .bg-purple { background: #F5F3FF; }
+    .bg-green { background: #F0FDF4; }
+    .bg-orange { background: #FFFBEB; }
+    .bg-pink { background: #FFF1F2; }
+    .bg-teal { background: #F0FDFA; }
+    .benefit-card h3 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
+    .benefit-card p { font-size: 0.84rem; color: var(--mid); line-height: 1.6; }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(135deg, #1E3A8A 0%, #4C1D95 100%);
+      text-align: center; padding: 120px 5%;
+    }
+    #cta .section-label { color: rgba(255,255,255,0.6); }
+    #cta .section-title { color: #fff; margin: 0 auto; }
+    #cta .section-sub { color: rgba(255,255,255,0.7); margin: 0.75rem auto 2.5rem; }
+    .btn-white {
+      background: #fff; color: var(--brand);
+      border: none; padding: 1rem 2.5rem;
+      border-radius: 12px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 2.5rem 5%;
+      font-size: 0.82rem;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+      section { padding: 70px 5%; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Intern<span>Bridge</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#companies">Companies</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+  </ul>
+  <a class="nav-cta" href="https://forms.gle/UYWoQjxK7xdDPMFA9" target="_blank">I'm Interested →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge"><span class="dot"></span> Now Accepting Applications 2025</div>
+
+  <h1>Turn Your Skills Into <span class="accent">Real Experience</span></h1>
+  <p class="hero-sub">
+    We connect ambitious students with top companies across India — giving you the internship that actually launches your career.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://forms.gle/UYWoQjxK7xdDPMFA9" target="_blank">I'm Interested — Apply Now</a>
+    <a class="btn-outline" href="#about">Learn More</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">300<span style="color:var(--brand)">+</span></div>
+      <div class="stat-label">Partner Companies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5000<span style="color:var(--brand)">+</span></div>
+      <div class="stat-label">Students Placed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50<span style="color:var(--brand)">+</span></div>
+      <div class="stat-label">Domains & Roles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">92<span style="color:var(--brand)">%</span></div>
+      <div class="stat-label">Satisfaction Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="floating-pill fp-tl">✦ Trusted Since 2019</div>
+      <div class="about-visual-icon">🚀</div>
+      <div class="about-visual-text">Your Career<br/>Starts Here</div>
+      <div class="about-visual-sub">Real work. Real companies. Real growth.</div>
+      <div class="floating-pill fp-br">📍 Pan-India Network</div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">India's Fastest-Growing Internship Platform</h2>
+      <p class="section-sub">
+        InternBridge is a career acceleration platform that bridges the gap between academic learning and industry expectations. We've partnered with 300+ companies to curate meaningful internship experiences for students across every domain.
+      </p>
+
+      <ul class="about-features">
+        <li>
+          <div class="feat-icon">🤝</div>
+          <div class="feat-text">
+            <strong>300+ Verified Company Partners</strong>
+            <span>From funded startups to established enterprises across sectors</span>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon">🎯</div>
+          <div class="feat-text">
+            <strong>Matched to Your Profile</strong>
+            <span>We place students based on skills, interests, and career goals</span>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon">📜</div>
+          <div class="feat-text">
+            <strong>Certificates & Stipends</strong>
+            <span>Earn recognized certificates and performance-based stipends</span>
+          </div>
+        </li>
+        <li>
+          <div class="feat-icon">🧑‍💼</div>
+          <div class="feat-text">
+            <strong>Dedicated Placement Support</strong>
+            <span>We don't just place you — we support you through the journey</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies">
+  <div class="companies-header reveal">
+    <div class="section-label">Our Network</div>
+    <h2 class="section-title">Internships With 300+ Companies</h2>
+    <p class="section-sub">From product companies to agencies — our partner network spans technology, finance, marketing, design, and beyond.</p>
+  </div>
+
+  <div class="companies-ticker-wrap">
+    <div class="ticker-row">
+      <div class="company-chip">💻 Tech Startups</div>
+      <div class="company-chip">📊 Analytics Firms</div>
+      <div class="company-chip">🎨 Design Studios</div>
+      <div class="company-chip">💰 FinTech Companies</div>
+      <div class="company-chip">🏥 HealthTech</div>
+      <div class="company-chip">🛒 E-Commerce</div>
+      <div class="company-chip">📱 Mobile App Companies</div>
+      <div class="company-chip">🤖 AI/ML Labs</div>
+      <div class="company-chip">🎮 Gaming Studios</div>
+      <div class="company-chip">📡 EdTech Platforms</div>
+      <!-- duplicate for seamless loop -->
+      <div class="company-chip">💻 Tech Startups</div>
+      <div class="company-chip">📊 Analytics Firms</div>
+      <div class="company-chip">🎨 Design Studios</div>
+      <div class="company-chip">💰 FinTech Companies</div>
+      <div class="company-chip">🏥 HealthTech</div>
+      <div class="company-chip">🛒 E-Commerce</div>
+      <div class="company-chip">📱 Mobile App Companies</div>
+      <div class="company-chip">🤖 AI/ML Labs</div>
+      <div class="company-chip">🎮 Gaming Studios</div>
+      <div class="company-chip">📡 EdTech Platforms</div>
+    </div>
+    <div class="ticker-row">
+      <div class="company-chip">📣 Digital Marketing</div>
+      <div class="company-chip">🏗️ SaaS Companies</div>
+      <div class="company-chip">🌐 Web Agencies</div>
+      <div class="company-chip">📦 Logistics Tech</div>
+      <div class="company-chip">🏦 Banking Sector</div>
+      <div class="company-chip">🎵 Media & Entertainment</div>
+      <div class="company-chip">🔬 Research Labs</div>
+      <div class="company-chip">🌱 GreenTech</div>
+      <div class="company-chip">🏢 MNCs</div>
+      <div class="company-chip">🚗 AutoTech</div>
+      <!-- duplicate -->
+      <div class="company-chip">📣 Digital Marketing</div>
+      <div class="company-chip">🏗️ SaaS Companies</div>
+      <div class="company-chip">🌐 Web Agencies</div>
+      <div class="company-chip">📦 Logistics Tech</div>
+      <div class="company-chip">🏦 Banking Sector</div>
+      <div class="company-chip">🎵 Media & Entertainment</div>
+      <div class="company-chip">🔬 Research Labs</div>
+      <div class="company-chip">🌱 GreenTech</div>
+      <div class="company-chip">🏢 MNCs</div>
+      <div class="company-chip">🚗 AutoTech</div>
+    </div>
+  </div>
+
+  <div class="companies-cta reveal">
+    <p>Ready to join 5,000+ students who've already launched their careers with us?</p>
+    <a class="btn-primary" href="https://forms.gle/UYWoQjxK7xdDPMFA9" target="_blank">Show My Interest →</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="reveal">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">From Application to Day One in 4 Steps</h2>
+  </div>
+
+  <div class="how-grid">
+    <div class="how-card reveal">
+      <div class="how-num">01</div>
+      <div class="how-icon">📝</div>
+      <h3>Fill the Form</h3>
+      <p>Submit your interest form with your basic details, skills, and preferred domains. Takes less than 3 minutes.</p>
+    </div>
+    <div class="how-card reveal">
+      <div class="how-num">02</div>
+      <div class="how-icon">🔍</div>
+      <h3>Profile Review</h3>
+      <p>Our team reviews your profile and matches you with the most suitable companies from our 300+ network.</p>
+    </div>
+    <div class="how-card reveal">
+      <div class="how-num">03</div>
+      <div class="how-icon">📞</div>
+      <h3>Intro Call</h3>
+      <p>A quick 15-minute call to understand your goals and finalize the best internship opportunity for you.</p>
+    </div>
+    <div class="how-card reveal">
+      <div class="how-num">04</div>
+      <div class="how-icon">🎉</div>
+      <h3>Start Interning</h3>
+      <p>Get onboarded, begin work, earn a certificate, and build the experience that recruiters actually look for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-label">Why InternBridge</div>
+    <h2 class="section-title" style="margin:0 auto;">Everything You Need to Succeed</h2>
+    <p class="section-sub" style="margin:0.75rem auto 0;">We've designed every part of the experience to give you a genuine career edge.</p>
+  </div>
+
+  <div class="benefits-grid" style="margin-left:auto; margin-right:auto;">
+    <div class="benefit-card reveal">
+      <div class="benefit-icon bg-blue">🏢</div>
+      <h3>Top-Tier Company Access</h3>
+      <p>Get placed in companies that actually matter for your resume — not just anywhere, but the right fit for your growth.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon bg-purple">📜</div>
+      <h3>Verified Certificates</h3>
+      <p>Receive industry-recognized internship certificates that strengthen your LinkedIn profile and job applications.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon bg-green">💵</div>
+      <h3>Stipend Opportunities</h3>
+      <p>Many of our partner companies offer competitive stipends — earn while you learn during your internship.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon bg-orange">🧑‍🏫</div>
+      <h3>Mentorship & Guidance</h3>
+      <p>Work under experienced professionals who guide your growth with real feedback and industry insights.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon bg-pink">🌐</div>
+      <h3>Remote & Hybrid Options</h3>
+      <p>Internships available in both remote and on-site formats across cities — you pick what works for you.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon bg-teal">🚀</div>
+      <h3>Pre-Placement Offers</h3>
+      <p>High performers frequently receive PPOs from our partner companies — turning internships into careers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <div class="section-label">Ready to Begin?</div>
+    <h2 class="section-title">Your Next Opportunity Is One Click Away</h2>
+    <p class="section-sub">Join thousands of students who took the first step. Fill in your interest form today — it's free, fast, and could change your career trajectory.</p>
+    <a class="btn-white" href="https://forms.gle/UYWoQjxK7xdDPMFA9" target="_blank">I'm Interested — Register Now →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 InternBridge. Empowering students across India. &nbsp;|&nbsp; 300+ Partner Companies &nbsp;|&nbsp; <a href="https://forms.gle/UYWoQjxK7xdDPMFA9" target="_blank">Apply for Internship</a></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Smooth active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 90) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#0B0F1A' : '';
+    });
+  });
+</script>
+</body>
+</html>
